@@ -1,0 +1,248 @@
+{
+  "$schema": "https://raw.githubusercontent.com/openclaw/openclaw/main/docs/gateway/configuration-schema.json",
+  "meta": {
+    "lastTouchedVersion": "2026.3.8",
+    "lastTouchedAt": "2026-03-12T08:34:37.548Z"
+  },
+  "env": {
+    "ANTHROPIC_API_KEY": "sk-sp-cbdf002fb823405cb998343a18d550e6",
+    "ANTHROPIC_BASE_URL": "https://coding.dashscope.aliyuncs.com/v1"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-11T07:06:58.002Z",
+    "lastRunVersion": "2026.3.8",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "browser": {
+    "enabled": true,
+    "headless": true,
+    "defaultProfile": "openclaw"
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "anthropic": {
+        "baseUrl": "https://coding.dashscope.aliyuncs.com/v1",
+        "apiKey": "${ANTHROPIC_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen3.5-plus",
+            "name": "Qwen 3.5 Plus",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 256000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "kimi-k2.5",
+            "name": "Kimi K2.5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 131072,
+            "maxTokens": 65536
+          },
+          {
+            "id": "qwen-vl-max",
+            "name": "Qwen VL Max",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 32000,
+            "maxTokens": 4096
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/qwen3.5-plus",
+        "fallbacks": []
+      },
+      "imageModel": "anthropic/qwen-vl-max",
+      "models": {
+        "anthropic/qwen3.5-plus": {
+          "alias": "Qwen3.5-Plus"
+        },
+        "anthropic/kimi-k2.5": {
+          "alias": "Kimi-K2.5"
+        },
+        "anthropic/qwen-vl-max": {
+          "alias": "Qwen-VL-Max"
+        }
+      },
+      "workspace": "~/.openclaw/workspace",
+      "memorySearch": {
+        "enabled": false
+      },
+      "sandbox": {
+        "mode": "off"
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "workspace": "~/.openclaw/workspace/main",
+        "model": {
+          "primary": "anthropic/qwen3.5-plus"
+        },
+        "tools": {
+          "sandbox": {
+            "tools": {
+              "allow": [
+                "group:openclaw"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "claude-code",
+        "workspace": "~/.openclaw/workspace/claude-code",
+        "model": {
+          "primary": "anthropic/qwen3.5-plus",
+          "fallbacks": [
+            "anthropic/kimi-k2.5"
+          ]
+        },
+        "tools": {
+          "sandbox": {
+            "tools": {
+              "allow": [
+                "group:openclaw"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "tools": {
+    "sandbox": {
+      "tools": {
+        "allow": [
+          "group:openclaw"
+        ]
+      }
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "feishu",
+        "accountId": "default"
+      }
+    },
+    {
+      "agentId": "claude-code",
+      "match": {
+        "channel": "feishu",
+        "accountId": "claude-code"
+      }
+    }
+  ],
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "domain": "feishu",
+      "connectionMode": "websocket",
+      "dmPolicy": "pairing",
+      "groupPolicy": "open",
+      "streaming": false,
+      "replyMode": "text",
+      "defaultAccount": "default",
+      "pingPong": {
+        "enabled": true,
+        "interval": 15000,
+        "timeout": 5000
+      },
+      "messageRecovery": {
+        "enabled": true,
+        "maxRetries": 5,
+        "retryInterval": 1000,
+        "fallbackToPolling": true
+      },
+      "heartbeat": {
+        "enabled": true,
+        "interval": 15000
+      },
+      "connection": {
+        "reconnectDelay": 1000,
+        "reconnectMaxDelay": 5000,
+        "maxReconnectAttempts": 10
+      },
+      "dispatch": {
+        "timeout": 120000,
+        "ackTimeout": 60000
+      },
+      "response": {
+        "quickReply": true,
+        "quickReplyTimeout": 3000,
+        "streamingFallback": "text"
+      },
+      "accounts": {
+        "default": {
+          "appId": "cli_a93bbc1149629cbd",
+          "appSecret": "8Kd7F5KDiW5ZYfqEZwO1SdnhBsxrNh2Y",
+          "botName": "OpenClaw Assistant"
+        },
+        "claude-code": {
+          "appId": "cli_a93bb3f1bff99bc8",
+          "appSecret": "6Q1oXSJgbJifNkuUug5ZLg3Wasrf83hc",
+          "botName": "Claude Code"
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "openclaw-local-token-change-me"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "feishu": {
+        "enabled": true
+      }
+    }
+  }
+}

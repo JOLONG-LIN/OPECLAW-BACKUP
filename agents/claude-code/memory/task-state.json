@@ -1,0 +1,9 @@
+{
+  "activeTasks": {},
+  "lastUpdate": "2026-03-12T14:17:00+08:00",
+  "config": {
+    "progressIntervalMs": 30000,
+    "ackTimeoutMs": 3000,
+    "maxTaskDurationMs": 600000
+  }
+}
